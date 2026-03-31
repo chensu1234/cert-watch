@@ -1,0 +1,53 @@
+# cert-watch configuration example
+# Copy this file to config.yaml and customize it
+
+# Global settings
+check:
+  # Days before expiration to start alerting
+  warning_days: 30
+  critical_days: 7
+  # Timeout for each certificate check (seconds)
+  timeout: 10
+
+# Domains to monitor
+domains:
+  - example.com
+  - www.example.com
+  - api.example.com
+
+# Notification settings
+notifier:
+  # Enable/disable notifications
+  enabled: true
+  
+  # Webhook notification (generic HTTP POST)
+  webhook:
+    enabled: false
+    url: "https://hooks.example.com/cert-watch"
+    # Optional: custom headers
+    headers:
+      Authorization: "Bearer your-token-here"
+  
+  # Slack notification
+  slack:
+    enabled: false
+    webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+    # Optional: channel override
+    channel: "#alerts"
+  
+  # Telegram notification
+  telegram:
+    enabled: false
+    bot_token: "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11"
+    chat_id: "123456789"
+  
+  # Email notification
+  email:
+    enabled: false
+    smtp_host: "smtp.example.com"
+    smtp_port: 587
+    smtp_user: "alerts@example.com"
+    smtp_password: "your-password"
+    from: "cert-watch@example.com"
+    to:
+      - "admin@example.com"
